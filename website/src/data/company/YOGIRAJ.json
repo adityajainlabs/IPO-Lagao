@@ -1,0 +1,135 @@
+{
+  "symbol": "YOGIRAJ",
+  "company_name": "YOGIRAJ POWERTECH LIMITED",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_01042026051242_DP_Yogiraj_NSE_31032026.pdf",
+    "kind": "drhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Yogiraj Powertech takes on turnkey engineering, supply and commissioning (EPC) projects in electrical, mechanical and automation work. It builds things like power distribution networks, substations, pumping stations, water supply networks and SCADA control systems for government bodies, public sector companies and municipal corporations. It works mainly in Maharashtra and Goa, wins work through tenders, and also runs operation and maintenance contracts.",
+    "hi": "योगीराज पावरटेक बिजली, मशीनरी और ऑटोमेशन से जुड़े टर्नकी EPC प्रोजेक्ट पूरे करती है। यह सरकारी विभागों, सरकारी कंपनियों और नगर निगमों के लिए बिजली वितरण नेटवर्क, सबस्टेशन, पंपिंग स्टेशन, पानी सप्लाई नेटवर्क और SCADA कंट्रोल सिस्टम बनाती है। कंपनी मुख्य रूप से महाराष्ट्र और गोवा में काम करती है, टेंडर के जरिए काम पाती है और रखरखाव (O&M) के ठेके भी चलाती है।",
+    "page": 18
+  },
+  "strengths": [
+    {
+      "en": "Experience on projects for government and public sector clients in Maharashtra and Goa.",
+      "hi": "महाराष्ट्र और गोवा में सरकारी और सार्वजनिक क्षेत्र के ग्राहकों के प्रोजेक्ट का अनुभव।",
+      "page": 138
+    },
+    {
+      "en": "Can handle electrical, mechanical and automation work within the same project.",
+      "hi": "एक ही प्रोजेक्ट में बिजली, मशीनरी और ऑटोमेशन का काम एक साथ कर सकती है।",
+      "page": 138
+    },
+    {
+      "en": "Established network of suppliers and subcontractors for materials and specialised work.",
+      "hi": "सामान और खास काम के लिए सप्लायरों और सब-कॉन्ट्रैक्टरों का पक्का नेटवर्क।",
+      "page": 138
+    },
+    {
+      "en": "Also earns from operation and maintenance contracts, keeping ties with clients after installation.",
+      "hi": "रखरखाव (O&M) के ठेकों से भी कमाई होती है, जिससे काम पूरा होने के बाद भी ग्राहकों से जुड़ाव बना रहता है।",
+      "page": 138
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2023",
+      "months": 12,
+      "page": 20,
+      "revenue": 68.4,
+      "profit": 2.5,
+      "debt": 30.37,
+      "net_worth": 19.89,
+      "eps": 1.61
+    },
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 20,
+      "revenue": 86.54,
+      "profit": 2.67,
+      "debt": 44.6,
+      "net_worth": 22.57,
+      "eps": 1.72
+    },
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 20,
+      "revenue": 91.79,
+      "profit": 8.07,
+      "debt": 48.5,
+      "net_worth": 30.64,
+      "eps": 5.19
+    },
+    {
+      "period": "H1 FY2026",
+      "months": 6,
+      "page": 20,
+      "revenue": 27.68,
+      "profit": 3.02,
+      "debt": 51.72,
+      "net_worth": 33.6,
+      "eps": 1.94
+    }
+  ],
+  "promoters": {
+    "names": [
+      "Ravindra Ganesh Nene",
+      "Rohan Ravindra Nene",
+      "Yogesh Ganesh Deshmukh",
+      "Prasanna Vinayak Date",
+      "Madhura Rohan Nene"
+    ],
+    "pre_pct": 100,
+    "post_pct": 70.5,
+    "page": 19
+  },
+  "objects": {
+    "items": [
+      {
+        "en": "Working capital needs",
+        "hi": "कार्यशील पूंजी (रोज़मर्रा के कामकाज के लिए पैसा)",
+        "crore": 37.23
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कॉर्पोरेट कामकाज",
+        "crore": 6.5
+      }
+    ],
+    "fresh_crore": 48.83,
+    "page": 19
+  },
+  "risks": [
+    {
+      "en": "Almost all work comes from government and municipal tenders; fewer or delayed tenders would hit orders and revenue.",
+      "hi": "लगभग सारा काम सरकारी और नगर निगम के टेंडरों से आता है; टेंडर कम होने या देर होने पर ऑर्डर और कमाई घट सकती है।",
+      "page": 26
+    },
+    {
+      "en": "Profit margin jumped recently because of a few high-margin projects and may not stay this high.",
+      "hi": "कुछ ज़्यादा मुनाफे वाले प्रोजेक्ट की वजह से हाल में मुनाफे का मार्जिन तेज़ी से बढ़ा है, जो आगे इतना ऊँचा न रहे।",
+      "page": 26
+    },
+    {
+      "en": "Needs a lot of working capital, and client payments are slow: receivables rose to 144 days of revenue in the latest period.",
+      "hi": "कंपनी को बहुत ज़्यादा कार्यशील पूंजी चाहिए और ग्राहकों से पैसा देर से आता है; ताज़ा अवधि में बकाया वसूली 144 दिन की बिक्री जितनी हो गई।",
+      "page": 27
+    },
+    {
+      "en": "Business is concentrated in Maharashtra and Goa, so problems in these two states can hurt it badly.",
+      "hi": "कारोबार महाराष्ट्र और गोवा में ही केंद्रित है, इसलिए इन दो राज्यों में दिक्कत आने पर बड़ा असर पड़ सकता है।",
+      "page": 28
+    },
+    {
+      "en": "Most contracts are fixed-price, so a rise in cost of cables, transformers or other materials cuts profit.",
+      "hi": "ज़्यादातर ठेके तय कीमत पर हैं, इसलिए केबल, ट्रांसफॉर्मर या दूसरे सामान महंगे होने पर मुनाफा घटता है।",
+      "page": 29
+    }
+  ],
+  "skipped": []
+}

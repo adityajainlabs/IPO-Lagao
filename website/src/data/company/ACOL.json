@@ -1,0 +1,88 @@
+{
+  "symbol": "ACOL",
+  "company_name": "ADITYA CREATIVE ORNAMENTS LIMITED",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_25082026234956_ACOL_DRHP.pdf",
+    "kind": "drhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "The company designs and makes lightweight gold jewellery such as rings, earrings, pendants, necklaces and bracelets in 14 to 22 carat gold. It sells in bulk to jewellery wholesalers, retailers and showrooms (B2B), not directly to shoppers. Its factory is in Rajkot, Gujarat.",
+    "hi": "कंपनी 14 से 22 कैरेट सोने में हल्के वज़न के गहने बनाती है, जैसे अंगूठी, झुमके, पेंडेंट, हार और ब्रेसलेट। यह गहने सीधे ग्राहकों को नहीं, बल्कि थोक में ज्वेलरी व्यापारियों, दुकानों और शोरूम को बेचती है। इसकी फैक्ट्री राजकोट, गुजरात में है।",
+    "page": 148
+  },
+  "strengths": [
+    {
+      "en": "Focus on lightweight and ultra-lightweight gold jewellery, which is in demand as gold prices rise.",
+      "hi": "हल्के और बहुत हल्के सोने के गहनों पर ध्यान, जिनकी माँग सोने के दाम बढ़ने से बढ़ी है।",
+      "page": 150
+    },
+    {
+      "en": "Large catalogue of over 28,000 designs, refreshed regularly.",
+      "hi": "28,000 से ज़्यादा डिज़ाइनों की बड़ी सूची, जिसे समय-समय पर नया किया जाता है।",
+      "page": 148
+    },
+    {
+      "en": "Most sales come from repeat customers (about 81% in FY2026).",
+      "hi": "ज़्यादातर बिक्री पुराने ग्राहकों के दोबारा ऑर्डर से आती है (FY2026 में लगभग 81%)।",
+      "page": 151
+    },
+    {
+      "en": "Led by a promoter with over 20 years in gold jewellery making.",
+      "hi": "कंपनी के प्रमोटर को सोने के गहने बनाने का 20 साल से ज़्यादा का अनुभव है।",
+      "page": 151
+    }
+  ],
+  "promoters": {
+    "names": [
+      "Jugalkumar Mukeshbhai Patadiya",
+      "Jaswantiben Mukeshbhai Patadia",
+      "Deepa Jugalbhai Patadiya"
+    ],
+    "pre_pct": 97.41,
+    "post_pct": null,
+    "page": 95
+  },
+  "objects": {
+    "items": [
+      {
+        "en": "Working capital needs",
+        "hi": "रोज़मर्रा के कारोबार के लिए कार्यशील पूँजी",
+        "crore": 26.25
+      },
+      {
+        "en": "New machinery and equipment",
+        "hi": "नई मशीनें और उपकरण",
+        "crore": 4.22
+      },
+      {
+        "en": "New branches and upgrading existing branches and design studio",
+        "hi": "नई शाखाएँ खोलना और मौजूदा शाखाओं व डिज़ाइन स्टूडियो को बेहतर बनाना",
+        "crore": 2.1
+      },
+      {
+        "en": "Jewellery design software",
+        "hi": "गहनों की डिज़ाइन के लिए सॉफ्टवेयर",
+        "crore": 0.62
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": null,
+    "page": 100
+  },
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "FY2026 debt: \"3,229.50\" not found on page 394"
+    },
+    {
+      "part": "risks",
+      "why": "item 5: quote not found on page 27"
+    }
+  ]
+}

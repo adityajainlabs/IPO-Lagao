@@ -1,0 +1,99 @@
+{
+  "symbol": "MEHTAHITEC",
+  "company_name": "Mehta Hitech Industries Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Mehta%20Hitech%20Industries%20Limitd%20-%20Abridged%20Prospectus_p.pdf",
+    "kind": "abridged",
+    "filing": "https://www.sebi.gov.in/filings/public-issues/dec-2026/mehta-hitech-industries-limited-rhp_82713.html"
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Mehta Hitech Industries makes CO2 laser machines, fiber laser machines, CNC routers and digital printers, and also sells spare parts and repair services. Its buyers include automotive, electronics, signage, packaging, textile and furniture businesses. Its factories are in Kathwada and Sanand in Ahmedabad, Gujarat, and it sells across India and in more than 29 countries.",
+    "hi": "मेहता हाईटेक इंडस्ट्रीज CO2 लेज़र मशीन, फाइबर लेज़र मशीन, CNC राउटर और डिजिटल प्रिंटर बनाती है, और साथ में पुर्ज़े व मरम्मत सेवा भी देती है। इसके ग्राहक ऑटोमोबाइल, इलेक्ट्रॉनिक्स, साइनबोर्ड, पैकेजिंग, कपड़ा और फर्नीचर जैसे उद्योग हैं। इसके कारखाने गुजरात के अहमदाबाद में कठवाड़ा और साणंद में हैं, और यह पूरे भारत व 29 से ज़्यादा देशों में बेचती है।",
+    "page": 3
+  },
+  "strengths": [
+    {
+      "en": "Wide range of products: laser machines, CNC routers, printers and spare parts.",
+      "hi": "उत्पादों की बड़ी रेंज: लेज़र मशीन, CNC राउटर, प्रिंटर और पुर्ज़े।",
+      "page": 5
+    },
+    {
+      "en": "Long track record in the machine and tool industry.",
+      "hi": "मशीन और टूल उद्योग में लंबा अनुभव।",
+      "page": 5
+    },
+    {
+      "en": "Promoters and managers with deep industry knowledge.",
+      "hi": "प्रमोटर और प्रबंधन टीम को उद्योग की गहरी समझ है।",
+      "page": 5
+    },
+    {
+      "en": "Own manufacturing setup that can grow at low cost.",
+      "hi": "अपना निर्माण ढांचा, जिसे कम लागत में बढ़ाया जा सकता है।",
+      "page": 5
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Build and equip a new factory at Sanand GIDC, Gujarat",
+        "hi": "साणंद GIDC, गुजरात में नया कारखाना बनाना और मशीनें खरीदना",
+        "crore": 75
+      },
+      {
+        "en": "Day-to-day working capital",
+        "hi": "रोज़मर्रा के कामकाज के लिए पूंजी",
+        "crore": 30
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": null,
+    "page": 6
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "Most factory units and the head office are on leases shorter than one year, so the company could have to move.",
+      "hi": "ज़्यादातर कारखाने और मुख्य दफ़्तर 1 साल से कम की लीज़ पर हैं, इसलिए जगह छोड़नी पड़ सकती है।",
+      "page": 11
+    },
+    {
+      "en": "All factories, including the planned new one, are in one district of Gujarat, so a local disruption could stop work.",
+      "hi": "सभी कारखाने, नया प्रस्तावित कारखाना भी, गुजरात के एक ही ज़िले में हैं, इसलिए वहाँ कोई रुकावट पूरा काम रोक सकती है।",
+      "page": 11
+    },
+    {
+      "en": "The business has had negative cash flow from operations in some past years, including the latest quarter.",
+      "hi": "कुछ पिछले सालों में, और ताज़ा तिमाही में भी, कारोबार से नकदी बाहर ज़्यादा गई है (नेगेटिव कैश फ्लो)।",
+      "page": 11
+    },
+    {
+      "en": "The business needs a lot of working capital, and shortage of funds could hurt operations.",
+      "hi": "कारोबार को बहुत ज़्यादा कार्यशील पूंजी चाहिए, पैसे की कमी से काम पर असर पड़ सकता है।",
+      "page": 11
+    },
+    {
+      "en": "A big share of parts comes from abroad, about 29.61% from China, so import limits or tariffs could raise costs.",
+      "hi": "पुर्ज़ों का बड़ा हिस्सा विदेश से आता है, लगभग 29.61% चीन से, इसलिए आयात पर रोक या टैक्स बढ़ने से लागत बढ़ सकती है।",
+      "page": 11
+    }
+  ],
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "period \"Q1 FY2027\""
+    },
+    {
+      "part": "promoters",
+      "why": "second reader disagreed: pre_pct 92.78 is promoters only (Sub-Total A, page 7); promoters plus promoter group is 92.78 + 2.38 (Sub-Total B) = 95.16"
+    }
+  ]
+}

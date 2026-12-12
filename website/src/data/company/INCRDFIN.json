@@ -1,0 +1,127 @@
+{
+  "symbol": "INCRDFIN",
+  "company_name": "InCred Holdings Limited",
+  "source": {
+    "url": "https://www.bseindia.com/corporates/download/312514/IPO%20Open/RHP_20261207191257.pdf",
+    "kind": "rhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "InCred Holdings earns almost all of its income through its subsidiary InCred Financial Services, a non-bank lender registered with the RBI. It gives loans such as personal loans, student loans and business loans to individuals, students and small businesses in India. The company itself also runs a merchant banking and debt advisory business.",
+    "hi": "InCred Holdings लगभग पूरी कमाई अपनी सहायक कंपनी InCred Financial Services से करती है, जो RBI में रजिस्टर्ड एक NBFC (गैर-बैंक लोन कंपनी) है। यह भारत में लोगों, छात्रों और छोटे कारोबारों को पर्सनल लोन, एजुकेशन लोन और बिज़नेस लोन देती है। कंपनी खुद मर्चेंट बैंकिंग और कर्ज़ से जुड़ी सलाह का काम भी करती है।",
+    "page": 271
+  },
+  "strengths": [
+    {
+      "en": "Loans spread across many customer types, with the second lowest credit costs among similar lenders in FY2026 (per CRISIL).",
+      "hi": "कई तरह के ग्राहकों में फैले लोन; CRISIL के अनुसार FY2026 में मिलती-जुलती कंपनियों में दूसरा सबसे कम क्रेडिट लॉस।",
+      "page": 160
+    },
+    {
+      "en": "Own technology platform with AI tools runs lending from application to collection.",
+      "hi": "अपना टेक्नोलॉजी प्लेटफॉर्म, जिसमें AI है, लोन देने से लेकर वसूली तक का काम संभालता है।",
+      "page": 160
+    },
+    {
+      "en": "Reaches customers through an app, website, partners and 159 branches in 13 states and union territories.",
+      "hi": "ऐप, वेबसाइट, पार्टनर्स और 13 राज्यों/केंद्र शासित प्रदेशों में 159 ब्रांचों के ज़रिए ग्राहकों तक पहुँच।",
+      "page": 161
+    },
+    {
+      "en": "Borrows from more than 55 lenders and holds an AA- credit rating.",
+      "hi": "55 से ज़्यादा कर्ज़दाताओं से फंड लेती है और इसकी क्रेडिट रेटिंग AA- है।",
+      "page": 161
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 91,
+      "revenue": 1272.7,
+      "profit": 309.04,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 91,
+      "revenue": 1873.62,
+      "profit": 373.15,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "FY2026",
+      "months": 12,
+      "page": 91,
+      "revenue": 2549.93,
+      "profit": 415.73,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "H1 FY2027",
+      "months": 6,
+      "page": 91,
+      "revenue": 1607.45,
+      "profit": 320.5,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Invest in subsidiary InCred Financial Services to grow its capital for more lending",
+        "hi": "सहायक कंपनी InCred Financial Services में निवेश, ताकि उसकी पूंजी बढ़े और वह ज़्यादा लोन दे सके",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 750,
+    "page": 154
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "More than half of all loans are personal loans, so a slowdown or rule change in that area could hurt the business.",
+      "hi": "आधे से ज़्यादा लोन पर्सनल लोन हैं, इसलिए इस क्षेत्र में मंदी या नियम बदलने से कारोबार को नुकसान हो सकता है।",
+      "page": 28
+    },
+    {
+      "en": "If borrowers do not repay on time, bad loans can rise and cut profits.",
+      "hi": "अगर लोन लेने वाले समय पर पैसा नहीं लौटाते, तो खराब लोन (NPA) बढ़ सकते हैं और मुनाफ़ा घट सकता है।",
+      "page": 28
+    },
+    {
+      "en": "Cash flow from operations has been negative in every period shown, and may stay negative.",
+      "hi": "दिखाए गए हर साल/अवधि में कामकाज से कैश फ्लो नेगेटिव रहा है और आगे भी ऐसा रह सकता है।",
+      "page": 32
+    },
+    {
+      "en": "Changes in interest rates can squeeze the gap between what the company earns on loans and what it pays on borrowings.",
+      "hi": "ब्याज दरों में बदलाव से लोन पर कमाई और उधार पर खर्च के बीच का अंतर घट सकता है।",
+      "page": 43
+    },
+    {
+      "en": "Several complaints with allegations were sent against the company to SEBI, stock exchanges and authorities; the company denies them, but they may hurt its reputation.",
+      "hi": "कंपनी के खिलाफ SEBI, स्टॉक एक्सचेंज और सरकारी विभागों को कई शिकायतें भेजी गई हैं; कंपनी ने आरोपों से इनकार किया है, पर इससे उसकी साख को नुकसान हो सकता है।",
+      "page": 47
+    }
+  ],
+  "skipped": [
+    {
+      "part": "promoters",
+      "why": "second reader disagreed: pre_pct 16.51 counts promoters only; page 146 also lists promoter group at 4.35%, so promoters plus promoter group is 20.86% before the IPO"
+    }
+  ]
+}

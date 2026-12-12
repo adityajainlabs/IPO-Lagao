@@ -1,0 +1,99 @@
+{
+  "symbol": "GUJVICTORY",
+  "company_name": "Gujarat Victory Forgings Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Gujarat%20Victory%20Forgings%20Limited%20AP_p.pdf",
+    "kind": "abridged",
+    "filing": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-rhp_80600.html"
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Gujarat Victory Forgings makes copper products by processing and recycling non-ferrous metal scrap at two plants near Vadodara, Gujarat. Its products include high-purity copper cathodes, copper alloys, and copper tubes, pipes, rods and busbars. Its customers are in power infrastructure, electric vehicles and automotive, construction and renewable energy, in India and 6 other countries.",
+    "hi": "गुजरात विक्टरी फोर्जिंग्स वडोदरा, गुजरात के पास अपने 2 कारखानों में धातु के कबाड़ (स्क्रैप) को प्रोसेस और रीसायकल करके तांबे के उत्पाद बनाती है। इसके उत्पादों में बहुत शुद्ध तांबे के कैथोड, तांबे के मिश्र धातु, और तांबे के ट्यूब, पाइप, रॉड और बसबार शामिल हैं। इसके ग्राहक बिजली ढांचा, इलेक्ट्रिक वाहन व ऑटो, निर्माण और सौर-पवन ऊर्जा जैसे क्षेत्रों में हैं, भारत में और 6 दूसरे देशों में।",
+    "page": 3
+  },
+  "strengths": [
+    {
+      "en": "Has stayed profitable year after year.",
+      "hi": "कंपनी साल-दर-साल लगातार मुनाफे में रही है।",
+      "page": 5
+    },
+    {
+      "en": "Sells many products to many customers across several industries, with a wide supplier network.",
+      "hi": "कई उद्योगों के कई ग्राहकों को कई तरह के उत्पाद बेचती है, और इसके सप्लायर भी कई हैं।",
+      "page": 5
+    },
+    {
+      "en": "Uses its own renewable energy setup, which helps keep manufacturing costs down.",
+      "hi": "अपनी नवीकरणीय (रिन्यूएबल) ऊर्जा व्यवस्था से उत्पादन का खर्च कम रखने में मदद मिलती है।",
+      "page": 5
+    },
+    {
+      "en": "Run by promoters with long experience in the metals business.",
+      "hi": "कंपनी को धातु कारोबार में लंबे अनुभव वाले प्रमोटर चलाते हैं।",
+      "page": 5
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Expand the Vadodara Unit III plant to make more copper cathodes",
+        "hi": "वडोदरा के यूनिट III कारखाने का विस्तार, ताकि ज़्यादा तांबे के कैथोड बन सकें",
+        "crore": null
+      },
+      {
+        "en": "Repay part of existing loans",
+        "hi": "मौजूदा कर्ज़ का कुछ हिस्सा चुकाना",
+        "crore": null
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कॉर्पोरेट कामकाज",
+        "crore": null
+      }
+    ],
+    "fresh_crore": null,
+    "page": 6
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "The business needs a steady supply of good-quality copper scrap, much of it imported; shortages or import rules can hurt production and costs.",
+      "hi": "कारोबार के लिए अच्छी क्वालिटी का तांबा स्क्रैप लगातार चाहिए, जिसका बड़ा हिस्सा विदेश से आता है; कमी या आयात नियमों में बदलाव से उत्पादन और खर्च पर असर पड़ सकता है।",
+      "page": 9
+    },
+    {
+      "en": "Most income comes from one product, copper cathodes; a fall in their demand would hit revenue.",
+      "hi": "ज़्यादातर कमाई एक ही उत्पाद, तांबे के कैथोड, से होती है; इनकी मांग घटी तो आय पर असर पड़ेगा।",
+      "page": 9
+    },
+    {
+      "en": "A few top customers give a large share of sales, without long-term contracts, so losing one could hurt.",
+      "hi": "बिक्री का बड़ा हिस्सा कुछ बड़े ग्राहकों से आता है और उनके साथ लंबे समय का करार नहीं है, इसलिए किसी एक के जाने से नुकसान हो सकता है।",
+      "page": 9
+    },
+    {
+      "en": "Five of nine products are made on a single machine with no formal maintenance deal; a breakdown could stop them.",
+      "hi": "9 में से 5 उत्पाद एक ही मशीन पर बनते हैं जिसका कोई औपचारिक रखरखाव करार नहीं है; मशीन खराब हुई तो इनका उत्पादन रुक सकता है।",
+      "page": 9
+    },
+    {
+      "en": "Some members of the promoter group faced SEBI action over past trading and paid settlements and a penalty.",
+      "hi": "प्रमोटर ग्रुप के कुछ सदस्यों पर पहले की ट्रेडिंग को लेकर SEBI की कार्रवाई हुई थी, और उन्होंने सेटलमेंट राशि व जुर्माना भरा।",
+      "page": 10
+    }
+  ],
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "second reader disagreed: Diluted EPS is left null but page 7 gives it (2.26 Q1 FY2027, 7.39 FY2026, 3.35 FY2025, 1.50 FY2024); revenue, PAT and net worth are on page 7, not page 8 (only borrowings are on page 8)"
+    },
+    {
+      "part": "promoters",
+      "why": "second reader disagreed: pre_pct is null but page 7 gives the pre-offer holdings: promoters 67.47+13.39+18.90 = 99.76%, or 99.94% with the promoter group (3 x 0.06%); only the post-offer figure is [●]"
+    }
+  ]
+}

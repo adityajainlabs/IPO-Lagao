@@ -1,0 +1,90 @@
+{
+  "symbol": "FIBE",
+  "company_name": "Social Worth Technologies Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/SOCIAL%20WORTH%20TECHNOLOGIES%20LIMITED-p_p.pdf",
+    "kind": "abridged",
+    "filing": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html"
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "The company runs a digital lending platform (Fibe) that gives personal loans and purpose-based loans for things like education, insurance and healthcare. It mainly serves young, middle-income working people in India. All lending is done online, without physical branches.",
+    "hi": "यह कंपनी एक डिजिटल लोन प्लेटफ़ॉर्म (Fibe) चलाती है जो पर्सनल लोन और पढ़ाई, बीमा और इलाज जैसे खास कामों के लिए लोन देती है। इसके मुख्य ग्राहक भारत के युवा, मध्यम आय वाले नौकरीपेशा लोग हैं। सारा काम ऑनलाइन होता है, कोई शाखा नहीं है।",
+    "page": 3
+  },
+  "strengths": [
+    {
+      "en": "Loans spread across many products, sold through several kinds of partners.",
+      "hi": "कई तरह के लोन, जो अलग-अलग पार्टनरों के ज़रिए दिए जाते हैं।",
+      "page": 5
+    },
+    {
+      "en": "Many customers come back for more loans.",
+      "hi": "बहुत से ग्राहक दोबारा लोन लेने लौटते हैं।",
+      "page": 5
+    },
+    {
+      "en": "Technology-based operations that can grow at scale.",
+      "hi": "तकनीक पर चलने वाला काम, जो आसानी से बड़ा हो सकता है।",
+      "page": 5
+    },
+    {
+      "en": "Access to many sources of funding at reasonable cost.",
+      "hi": "कई जगहों से ठीक लागत पर पैसा जुटाने की सुविधा।",
+      "page": 5
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Invest in subsidiary EarlySalary Services to increase its capital for giving loans",
+        "hi": "सहायक कंपनी EarlySalary Services में निवेश, ताकि वह और लोन दे सके",
+        "crore": 562.6
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 750,
+    "page": 6
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "Almost all loans are unsecured, so if borrowers don't repay there is nothing to recover from.",
+      "hi": "लगभग सारे लोन बिना गारंटी के हैं, इसलिए ग्राहक न चुकाए तो वसूली के लिए कुछ गिरवी नहीं होता।",
+      "page": 9
+    },
+    {
+      "en": "The business needs a steady flow of borrowed money; if funding gets costly or stops, growth and income can fall.",
+      "hi": "कारोबार को लगातार उधार पैसे की ज़रूरत है; पैसा महंगा हो या न मिले तो कमाई और बढ़त घट सकती है।",
+      "page": 9
+    },
+    {
+      "en": "Lending depends on the subsidiary's RBI licence; RBI penalties or licence loss could hurt the business.",
+      "hi": "लोन का काम सहायक कंपनी के RBI लाइसेंस पर टिका है; RBI की सज़ा या लाइसेंस जाने से कारोबार को नुकसान हो सकता है।",
+      "page": 9
+    },
+    {
+      "en": "Many loans go to new customers, who are more likely not to repay.",
+      "hi": "बहुत से लोन नए ग्राहकों को जाते हैं, जिनके न चुकाने का खतरा ज़्यादा होता है।",
+      "page": 9
+    },
+    {
+      "en": "Changes in interest rates can squeeze profit and cash.",
+      "hi": "ब्याज दरों में बदलाव से मुनाफ़ा और नकदी पर असर पड़ सकता है।",
+      "page": 10
+    }
+  ],
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "second reader disagreed: FY2026 profit 2,908.25 is profit before exceptional item; actual profit after tax (profit for the year) is 2,574.65 per KPI table on page 8 (note 20)."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "symbol": "DASRA",
+  "company_name": "Dasra Healthcare Limited",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_27122024194019_DasraDRHPFinal.pdf",
+    "kind": "drhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Dasra Healthcare runs Krishna Hospital, a 150-bed multispeciality hospital in Bhilwara, Rajasthan. The hospital offers diagnosis, medicine and surgery under one roof for patients of the Bhilwara area. It took over the hospital business, running since 1997, from its promoter Dr Kailash Chandra Kabra in 2024.",
+    "hi": "दसरा हेल्थकेयर राजस्थान के भीलवाड़ा में कृष्णा हॉस्पिटल चलाती है, जो 150 बेड का मल्टीस्पेशियलिटी अस्पताल है। यह अस्पताल भीलवाड़ा क्षेत्र के मरीज़ों को जांच, इलाज और सर्जरी एक ही जगह पर देता है। कंपनी ने 1997 से चल रहा यह अस्पताल 2024 में अपने प्रमोटर डॉ. कैलाश चंद्र काबरा से लिया।",
+    "page": 25
+  },
+  "financials": [
+    {
+      "period": "FY2022",
+      "months": 12,
+      "page": 194,
+      "revenue": 13.15,
+      "profit": 0.58,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "FY2023",
+      "months": 12,
+      "page": 194,
+      "revenue": 18.59,
+      "profit": 2.06,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 194,
+      "revenue": 46.12,
+      "profit": 10.62,
+      "debt": null,
+      "net_worth": null,
+      "eps": null
+    },
+    {
+      "period": "5M FY2025",
+      "months": 5,
+      "page": 26,
+      "revenue": 20.61,
+      "profit": 4.04,
+      "debt": 18.66,
+      "net_worth": 13.12,
+      "eps": 6.42
+    }
+  ],
+  "promoters": {
+    "names": [
+      "Kailash Chandra Kabra",
+      "Sangeeta Kabra",
+      "Prateek Kabra"
+    ],
+    "pre_pct": 100,
+    "post_pct": null,
+    "page": 26
+  },
+  "objects": {
+    "items": [
+      {
+        "en": "Buy medical equipment for the existing hospital",
+        "hi": "मौजूदा अस्पताल के लिए मेडिकल उपकरण खरीदना",
+        "crore": 11.58
+      },
+      {
+        "en": "Day-to-day working money",
+        "hi": "रोज़मर्रा के कामकाज के लिए पैसा",
+        "crore": 7.5
+      },
+      {
+        "en": "Repay bank loans",
+        "hi": "बैंक कर्ज़ चुकाना",
+        "crore": 15
+      },
+      {
+        "en": "General company purposes",
+        "hi": "कंपनी के सामान्य काम",
+        "crore": null
+      }
+    ],
+    "fresh_crore": null,
+    "page": 80
+  },
+  "risks": [
+    {
+      "en": "The company was formed only in 2024 to take over the hospital, so its own track record is very short.",
+      "hi": "कंपनी 2024 में ही अस्पताल लेने के लिए बनी है, इसलिए उसका अपना रिकॉर्ड बहुत छोटा है।",
+      "page": 32
+    },
+    {
+      "en": "The business depends on keeping its doctors and nurses; if they leave, services and income can suffer.",
+      "hi": "कारोबार डॉक्टरों और नर्सों पर टिका है; वे छोड़ें तो सेवा और कमाई पर असर पड़ सकता है।",
+      "page": 32
+    },
+    {
+      "en": "Insurance firms and government schemes often pay late, which can squeeze cash.",
+      "hi": "बीमा कंपनियाँ और सरकारी योजनाएँ अक्सर देर से भुगतान करती हैं, जिससे नकदी की कमी हो सकती है।",
+      "page": 34
+    },
+    {
+      "en": "Large unpaid bills of Rs 1,024.17 lakh were due to the company on 31 August 2024; if not paid, profits would be hit.",
+      "hi": "31 अगस्त 2024 को कंपनी के ₹1,024.17 लाख के बिल बकाया थे; ये न मिले तो मुनाफ़े पर असर पड़ेगा।",
+      "page": 34
+    },
+    {
+      "en": "The Kabra family will keep control after the IPO and can decide major matters.",
+      "hi": "IPO के बाद भी काबरा परिवार का नियंत्रण रहेगा और बड़े फ़ैसले वही ले सकेगा।",
+      "page": 39
+    }
+  ],
+  "skipped": [
+    {
+      "part": "strengths",
+      "why": "second reader disagreed: Says all promoters are doctors, but p.115 names only Dr Kailash Chandra Kabra (30+ yrs) and Dr Sangeeta Kabra (25 yrs); p.143 says promoter Prateek Kabra holds a BBA and a Masters in Hospital Administration, so he is not a doctor"
+    }
+  ]
+}

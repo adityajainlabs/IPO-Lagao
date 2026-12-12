@@ -1,0 +1,104 @@
+{
+  "symbol": "MILEGEARS",
+  "company_name": "Milestone Gears Limited",
+  "source": {
+    "url": "https://www.bseindia.com/corporates/download/302453/IPO%20Open/RHPSigned_20261204151041.pdf",
+    "kind": "rhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Milestone Gears makes high-precision transmission parts such as gears, shafts and rear axles. It supplies them to Indian and global makers of tractors, construction equipment, electric vehicles, locomotives and windmills. It is based in Parwanoo, Himachal Pradesh, with a corporate office in Kalka, Haryana.",
+    "hi": "Milestone Gears गियर, शाफ्ट और रियर एक्सल जैसे सटीक ट्रांसमिशन पुर्ज़े बनाती है। यह इन्हें ट्रैक्टर, कंस्ट्रक्शन मशीन, इलेक्ट्रिक वाहन, लोकोमोटिव और पवनचक्की बनाने वाली भारतीय और विदेशी कंपनियों को बेचती है। इसका रजिस्टर्ड ऑफिस परवाणू, हिमाचल प्रदेश में और कॉरपोरेट ऑफिस कालका, हरियाणा में है।",
+    "page": 246
+  },
+  "strengths": [
+    {
+      "en": "Large market share in tractor parts in India, for example about 37% in bull gears.",
+      "hi": "भारत में ट्रैक्टर पुर्ज़ों में बड़ा बाज़ार हिस्सा, जैसे बुल गियर में लगभग 37%।",
+      "page": 250
+    },
+    {
+      "en": "Over 750 active parts, with more than 350 new parts developed since April 2023.",
+      "hi": "750 से ज़्यादा सक्रिय पुर्ज़े, अप्रैल 2023 से 350 से ज़्यादा नए पुर्ज़े विकसित किए।",
+      "page": 251
+    },
+    {
+      "en": "Sells to several sectors, not only tractors but also EVs, construction equipment, locomotives and windmills.",
+      "hi": "सिर्फ़ ट्रैक्टर नहीं, बल्कि EV, कंस्ट्रक्शन मशीन, लोकोमोटिव और पवनचक्की जैसे कई क्षेत्रों को बिक्री।",
+      "page": 252
+    },
+    {
+      "en": "Long ties with big customers, including all top 9 tractor makers in India.",
+      "hi": "बड़े ग्राहकों से पुराने रिश्ते, जिनमें भारत की सभी 9 बड़ी ट्रैक्टर कंपनियाँ शामिल हैं।",
+      "page": 253
+    }
+  ],
+  "promoters": {
+    "names": [
+      "Ashok Kumar Tandon",
+      "Aman Tandon"
+    ],
+    "pre_pct": 91.66,
+    "post_pct": null,
+    "page": 44
+  },
+  "objects": {
+    "items": [
+      {
+        "en": "Repay part of the company's loans",
+        "hi": "कंपनी के कुछ कर्ज़ चुकाना",
+        "crore": 375
+      },
+      {
+        "en": "Build a new factory at Baddi, Himachal Pradesh",
+        "hi": "बद्दी, हिमाचल प्रदेश में नया कारखाना बनाना",
+        "crore": 317.91
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी कामकाज",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 800,
+    "page": 121
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "Top 10 customers bring in over 90% of product sales; losing one could hurt earnings badly.",
+      "hi": "उत्पाद बिक्री का 90% से ज़्यादा सिर्फ़ 10 बड़े ग्राहकों से आता है; एक भी ग्राहक छूटा तो कमाई पर बड़ा असर हो सकता है।",
+      "page": 25
+    },
+    {
+      "en": "Most sales (about 70-83%) depend on the tractor industry, so a slowdown in tractor demand would hurt.",
+      "hi": "ज़्यादातर बिक्री (लगभग 70-83%) ट्रैक्टर उद्योग पर निर्भर है, ट्रैक्टर की माँग घटी तो नुकसान होगा।",
+      "page": 33
+    },
+    {
+      "en": "Profit depends on the price and supply of alloy steel, which can swing.",
+      "hi": "मुनाफ़ा अलॉय स्टील की कीमत और सप्लाई पर निर्भर है, जो ऊपर-नीचे हो सकती है।",
+      "page": 32
+    },
+    {
+      "en": "The work is hazardous; there has already been one fatal accident at a site.",
+      "hi": "काम जोखिम भरा है; एक साइट पर पहले एक जानलेवा हादसा हो चुका है।",
+      "page": 34
+    },
+    {
+      "en": "The promoter family owns 91.66% before the IPO and will keep strong control after it.",
+      "hi": "IPO से पहले प्रमोटर परिवार के पास 91.66% हिस्सा है और IPO के बाद भी कंपनी पर उनका मज़बूत नियंत्रण रहेगा।",
+      "page": 44
+    }
+  ],
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "period \"Q1 FY2027\""
+    }
+  ]
+}

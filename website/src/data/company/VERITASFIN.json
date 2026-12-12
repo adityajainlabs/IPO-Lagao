@@ -1,0 +1,106 @@
+{
+  "symbol": "VERITASFIN",
+  "company_name": "Veritas Finance Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/Veritas%20Finance%20Limited%20-%20AP_p.pdf",
+    "kind": "abridged",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Veritas Finance is a non-bank lender (NBFC) registered with the RBI, set up in 2015. It mainly gives small business loans to small firms and self-employed people, and also offers home loans and used commercial vehicle loans. It had 444 branches across 10 states and 1 union territory, mostly in rural and semi-urban areas, as of 31 March 2026.",
+    "hi": "वेरिटास फाइनेंस RBI में रजिस्टर्ड एक NBFC (गैर-बैंक लोन कंपनी) है, जो 2015 में शुरू हुई। यह मुख्य रूप से छोटे कारोबारों और खुद का काम करने वालों को बिज़नेस लोन देती है, और होम लोन व पुरानी कमर्शियल गाड़ियों के लिए लोन भी देती है। 31 मार्च 2026 तक इसकी 10 राज्यों और 1 केंद्र शासित प्रदेश में 444 शाखाएँ थीं, ज़्यादातर गाँवों और छोटे शहरों में।",
+    "page": 4
+  },
+  "strengths": [
+    {
+      "en": "Loan book is growing fast, spread over many small borrowers, and mostly backed by collateral.",
+      "hi": "लोन बुक तेज़ी से बढ़ रही है, कई छोटे ग्राहकों में बँटी है और ज़्यादातर लोन के बदले गिरवी है।",
+      "page": 6
+    },
+    {
+      "en": "Large branch network, mostly run by its own staff, in rural and semi-urban areas.",
+      "hi": "गाँवों और छोटे शहरों में बड़ा शाखा नेटवर्क, जो ज़्यादातर कंपनी के अपने कर्मचारी चलाते हैं।",
+      "page": 6
+    },
+    {
+      "en": "Uses data to check borrowers and has a layered system to collect repayments.",
+      "hi": "ग्राहकों की जाँच के लिए डेटा का इस्तेमाल और किस्त वसूली के लिए कई स्तर की व्यवस्था।",
+      "page": 6
+    },
+    {
+      "en": "Borrows money from many different lenders at a reasonable cost.",
+      "hi": "कई अलग-अलग कर्जदाताओं से ठीक लागत पर पैसा जुटाने की क्षमता।",
+      "page": 6
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2026",
+      "months": 12,
+      "page": 9,
+      "revenue": 1844.21,
+      "profit": 330.4,
+      "debt": 7374.1,
+      "net_worth": 3127.66,
+      "eps": 24.99
+    },
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 9,
+      "revenue": 1550.68,
+      "profit": 295.11,
+      "debt": 5629.24,
+      "net_worth": 2783.18,
+      "eps": 22.25
+    },
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 9,
+      "revenue": 1111.2,
+      "profit": 245.05,
+      "debt": 3995.81,
+      "net_worth": 2329.55,
+      "eps": 18.86
+    }
+  ],
+  "risks": [
+    {
+      "en": "Many borrowers are first-time or low-income borrowers; if their income falls, more of them may not repay.",
+      "hi": "कई ग्राहक पहली बार लोन लेने वाले या कम आय वाले हैं; उनकी आमदनी घटी तो ज़्यादा लोग लोन नहीं चुका पाएँगे।",
+      "page": 12
+    },
+    {
+      "en": "Bad loans are rising: they grew from ₹1,025.97 million in March 2024 to ₹2,264.00 million in March 2026.",
+      "hi": "डूबे हुए लोन बढ़ रहे हैं: मार्च 2024 में ₹1,025.97 मिलियन से बढ़कर मार्च 2026 में ₹2,264.00 मिलियन हो गए।",
+      "page": 12
+    },
+    {
+      "en": "The company runs on borrowed money (₹73,740.97 million in March 2026); if loans from banks dry up, the business suffers.",
+      "hi": "कंपनी उधार के पैसे पर चलती है (मार्च 2026 में ₹73,740.97 मिलियन); बैंकों से पैसा मिलना रुका तो कारोबार पर असर होगा।",
+      "page": 12
+    },
+    {
+      "en": "Changes in interest rates can squeeze the gap between what it earns on loans and what it pays to borrow.",
+      "hi": "ब्याज दरें बदलने से लोन पर कमाई और उधार की लागत के बीच का फ़र्क घट सकता है।",
+      "page": 12
+    },
+    {
+      "en": "Home loans and used vehicle loans are new businesses for the company and may not grow as hoped.",
+      "hi": "होम लोन और पुरानी गाड़ियों के लोन कंपनी के लिए नए काम हैं, जो उम्मीद के मुताबिक न बढ़ें ऐसा हो सकता है।",
+      "page": 12
+    }
+  ],
+  "skipped": [
+    {
+      "part": "objects",
+      "why": "no items"
+    },
+    {
+      "part": "regulation",
+      "why": "rule not found on its page"
+    }
+  ]
+}

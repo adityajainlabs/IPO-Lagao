@@ -1,0 +1,94 @@
+{
+  "symbol": "PRISMOYO",
+  "company_name": "Oravel Stays Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+    "kind": "abridged",
+    "filing": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html"
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "The company runs a technology-based hotel and stay platform that links property owners with travellers looking for short stays. It works with hotels, holiday homes and paid listings under brands such as OYO, Townhouse, Motel 6 and Belvilla. As of June 30, 2026 it had 314,789 properties in more than 35 countries, with most revenue coming from outside India.",
+    "hi": "कंपनी एक टेक्नोलॉजी आधारित होटल और ठहरने का प्लेटफ़ॉर्म चलाती है, जो प्रॉपर्टी मालिकों को कम समय ठहरने वाले यात्रियों से जोड़ता है। यह OYO, Townhouse, Motel 6 और Belvilla जैसे ब्रांड के तहत होटल, हॉलिडे होम और लिस्टिंग का काम करती है। 30 जून 2026 तक इसके 35 से ज़्यादा देशों में 314,789 प्रॉपर्टी थीं, और ज़्यादातर कमाई भारत के बाहर से होती है।",
+    "page": 3
+  },
+  "strengths": [
+    {
+      "en": "Large platform that gives hotels technology, brand and operating support in one place",
+      "hi": "बड़ा प्लेटफ़ॉर्म जो होटलों को टेक्नोलॉजी, ब्रांड और संचालन की मदद एक ही जगह देता है",
+      "page": 5
+    },
+    {
+      "en": "Does not own most properties, and runs low-cost central systems from India",
+      "hi": "ज़्यादातर प्रॉपर्टी की मालिक नहीं है, और भारत से कम लागत वाले केंद्रीय सिस्टम चलाती है",
+      "page": 5
+    },
+    {
+      "en": "Present in many countries, with growth in its chosen markets",
+      "hi": "कई देशों में मौजूद है और चुने हुए बाज़ारों में बढ़ रही है",
+      "page": 5
+    },
+    {
+      "en": "Many brands, with a large share of bookings coming directly to the company",
+      "hi": "कई ब्रांड हैं, और बुकिंग का बड़ा हिस्सा सीधे कंपनी के पास आता है",
+      "page": 5
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Money to Singapore subsidiary to repay part of its loans",
+        "hi": "सिंगापुर की सहायक कंपनी को पैसा, ताकि वह अपने कुछ कर्ज़ चुका सके",
+        "crore": 2512.5
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 3350,
+    "page": 6
+  },
+  "regulation": {
+    "rule": "6(2)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "Most revenue (about 86%) comes from outside India, so trouble in those markets can hurt the business",
+      "hi": "ज़्यादातर कमाई (लगभग 86%) भारत के बाहर से आती है, इसलिए उन बाज़ारों में दिक्कत से कारोबार को नुकसान हो सकता है",
+      "page": 14
+    },
+    {
+      "en": "FY2026 profit was boosted a lot by a one-time tax credit, and the company may make losses in future",
+      "hi": "FY2026 का मुनाफ़ा एक टैक्स क्रेडिट की वजह से काफ़ी बढ़ा हुआ दिखता है, और आगे कंपनी को घाटा भी हो सकता है",
+      "page": 15
+    },
+    {
+      "en": "All shares of promoter RA Co are pledged to a lender; if the lender takes them, control of the company could change",
+      "hi": "प्रमोटर RA Co के सारे शेयर एक कर्ज़दाता के पास गिरवी हैं; अगर कर्ज़दाता उन्हें ले ले तो कंपनी का नियंत्रण बदल सकता है",
+      "page": 15
+    },
+    {
+      "en": "A legal case with Zostel could go against the company and may force it to give up to 7% of its shares",
+      "hi": "Zostel के साथ चल रहा कानूनी मामला कंपनी के ख़िलाफ़ जा सकता है और 7% तक शेयर देने पड़ सकते हैं",
+      "page": 14
+    },
+    {
+      "en": "The company may fail to properly combine businesses it bought, such as G6 Hospitality (Motel 6)",
+      "hi": "कंपनी अपनी ख़रीदी हुई कंपनियों, जैसे G6 Hospitality (Motel 6), को ठीक से जोड़ने में नाकाम हो सकती है",
+      "page": 14
+    }
+  ],
+  "skipped": [
+    {
+      "part": "financials",
+      "why": "second reader disagreed: debt and eps left null, but page 10 gives total borrowings (78,007.26 / 78,095.56 / 71,440.51 / 36,029.72) and diluted EPS (0.22 / 0.63 / 0.17 / 0.16) for Q1 FY27 / FY26 / FY25 / FY24"
+    },
+    {
+      "part": "promoters",
+      "why": "second reader disagreed: pre_pct left null, but pages 7-8 give pre-issue holdings: promoters 6.58 + 20.08 + 39.95 = 66.61%, about 70.42% with promoter group (Patient Capital 3.81%); only post-issue is [●]"
+    }
+  ]
+}

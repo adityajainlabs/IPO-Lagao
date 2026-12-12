@@ -1,0 +1,127 @@
+{
+  "symbol": "LALBABA",
+  "company_name": "Lalbaba Engineering Limited",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/corporate/Registration_29092025224924_LalbabaEngineeringLimitedDRHP.pdf",
+    "kind": "drhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Lalbaba Engineering makes seamless steel tubes, precision forged parts and rail systems. Its products are used in railways, automobiles, energy and industrial infrastructure. Customers include wagon builders, rail system makers, automotive parts suppliers and public sector companies in India.",
+    "hi": "लालबाबा इंजीनियरिंग सीमलेस स्टील ट्यूब, सटीक फोर्ज किए गए पुर्ज़े और रेल सिस्टम बनाती है। इसके उत्पाद रेलवे, गाड़ियों, ऊर्जा और औद्योगिक ढांचे में इस्तेमाल होते हैं। इसके ग्राहकों में भारत के वैगन बनाने वाले, रेल सिस्टम बनाने वाले, ऑटो पार्ट्स कंपनियां और सरकारी कंपनियां शामिल हैं।",
+    "page": 28
+  },
+  "strengths": [
+    {
+      "en": "Offers tubes, forgings and rail systems together, so one customer can buy many products.",
+      "hi": "ट्यूब, फोर्जिंग और रेल सिस्टम तीनों एक साथ देती है, इसलिए एक ग्राहक कई उत्पाद खरीद सकता है।",
+      "page": 140
+    },
+    {
+      "en": "Long relationships with large, well-known customers.",
+      "hi": "बड़े और जाने-माने ग्राहकों के साथ लंबे समय से रिश्ते हैं।",
+      "page": 140
+    },
+    {
+      "en": "Largest maker of cold-finished seamless tubes in India by installed capacity.",
+      "hi": "स्थापित क्षमता के हिसाब से भारत में कोल्ड-फिनिश्ड सीमलेस ट्यूब की सबसे बड़ी निर्माता है।",
+      "page": 140
+    },
+    {
+      "en": "Revenue and profit have grown steadily over the last few years.",
+      "hi": "पिछले कुछ सालों में आय और मुनाफ़ा लगातार बढ़ा है।",
+      "page": 140
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 30,
+      "revenue": 771.61,
+      "profit": 42.44,
+      "debt": 264.72,
+      "net_worth": 181.63,
+      "eps": 3.99
+    },
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 30,
+      "revenue": 599.5,
+      "profit": 26.61,
+      "debt": 197.02,
+      "net_worth": 140.85,
+      "eps": 2.64
+    },
+    {
+      "period": "FY2023",
+      "months": 12,
+      "page": 30,
+      "revenue": 343.3,
+      "profit": 14.26,
+      "debt": 121.66,
+      "net_worth": 78.37,
+      "eps": 1.65
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Expansion of the Haldia factory",
+        "hi": "हल्दिया फैक्ट्री का विस्तार",
+        "crore": 271.2
+      },
+      {
+        "en": "Repaying some loans",
+        "hi": "कुछ कर्ज़ चुकाना",
+        "crore": 209
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 630,
+    "page": 29
+  },
+  "regulation": {
+    "rule": "6(1)",
+    "page": 428
+  },
+  "risks": [
+    {
+      "en": "A large part of the business depends on Indian Railways contracts; cuts in railway spending could hurt sales.",
+      "hi": "कारोबार का बड़ा हिस्सा भारतीय रेलवे के ठेकों पर निर्भर है; रेलवे खर्च घटने से बिक्री पर असर पड़ सकता है।",
+      "page": 32
+    },
+    {
+      "en": "The top 10 customers bring about 42% of revenue; losing any of them could hurt the company.",
+      "hi": "टॉप 10 ग्राहकों से लगभग 42% आय आती है; इनमें से किसी के जाने से कंपनी को नुकसान हो सकता है।",
+      "page": 32
+    },
+    {
+      "en": "All main factories are in West Bengal, so local unrest or natural disasters there could stop production.",
+      "hi": "सभी मुख्य फैक्ट्रियां पश्चिम बंगाल में हैं, इसलिए वहां अशांति या प्राकृतिक आपदा से उत्पादन रुक सकता है।",
+      "page": 33
+    },
+    {
+      "en": "Raw materials come from a few suppliers without long-term contracts, so costs or supply can change suddenly.",
+      "hi": "कच्चा माल कुछ ही सप्लायरों से बिना लंबे समझौते के आता है, इसलिए कीमत या सप्लाई अचानक बदल सकती है।",
+      "page": 33
+    },
+    {
+      "en": "The company has made late or wrong regulatory filings in the past, which could lead to penalties.",
+      "hi": "कंपनी ने पहले कुछ सरकारी फाइलिंग देर से या गलत की हैं, जिससे जुर्माना लग सकता है।",
+      "page": 33
+    }
+  ],
+  "skipped": [
+    {
+      "part": "promoters",
+      "why": "name \"LBIC Engineering Private Limited\" not found"
+    }
+  ]
+}

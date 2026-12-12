@@ -1,0 +1,120 @@
+{
+  "symbol": "SFABTECH",
+  "company_name": "Shreyas Fabtech Limited",
+  "source": {
+    "url": "https://nsearchives.nseindia.com/emerge/corporates/content/Registration_30092025052936_Shreyas_DRHP.pdf",
+    "kind": "drhp",
+    "filing": null
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Shreyas Fabtech makes metal parts through metal fabrication, aluminium extrusion and hot-dip galvanizing. Its customers are in telecom, infrastructure, automobile and renewable energy. It is based in Nashik, Maharashtra, and a large part of its sales are exports to the USA.",
+    "hi": "श्रेयस फैबटेक धातु के पुर्ज़े बनाती है, जैसे मेटल फैब्रिकेशन, एल्युमिनियम एक्सट्रूज़न और हॉट-डिप गैल्वनाइज़िंग। इसके ग्राहक टेलीकॉम, इंफ्रास्ट्रक्चर, ऑटोमोबाइल और रिन्यूएबल एनर्जी क्षेत्र में हैं। कंपनी नासिक, महाराष्ट्र में है और इसकी बिक्री का बड़ा हिस्सा अमेरिका को निर्यात होता है।",
+    "page": 29
+  },
+  "strengths": [
+    {
+      "en": "Makes its own tools, jigs and fixtures in-house, which cuts cost and lead time.",
+      "hi": "अपने औज़ार, जिग और फिक्स्चर खुद बनाती है, जिससे लागत और समय बचता है।",
+      "page": 161
+    },
+    {
+      "en": "Holds ISO 9001 quality certification and reports zero defects for most customers.",
+      "hi": "ISO 9001 गुणवत्ता प्रमाणपत्र है और ज़्यादातर ग्राहकों के लिए शून्य खराबी का दावा है।",
+      "page": 161
+    },
+    {
+      "en": "Supplies multinational and Indian companies, which are hard to win and tend to stay.",
+      "hi": "विदेशी और भारतीय बड़ी कंपनियों को सप्लाई करती है, जिनसे रिश्ते लंबे चलते हैं।",
+      "page": 162
+    },
+    {
+      "en": "Works for several industries, so a slowdown in one does not hit it fully.",
+      "hi": "कई उद्योगों के लिए काम करती है, इसलिए एक उद्योग में मंदी का पूरा असर नहीं पड़ता।",
+      "page": 162
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 65,
+      "revenue": 75.55,
+      "profit": 9.2,
+      "debt": null,
+      "net_worth": null,
+      "eps": 3.65
+    },
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 65,
+      "revenue": 35.27,
+      "profit": 4.91,
+      "debt": null,
+      "net_worth": null,
+      "eps": 3.24
+    }
+  ],
+  "promoters": {
+    "names": [
+      "Shreyas Kantilal Patel",
+      "Ushma Shreyas Patel",
+      "Rakesh Vitalrao Deore",
+      "Arjav Shreyas Patel",
+      "Kshama Anil Bhatnagar"
+    ],
+    "pre_pct": 99.96,
+    "post_pct": null,
+    "page": 30
+  },
+  "objects": {
+    "items": [
+      {
+        "en": "Buy new machinery",
+        "hi": "नई मशीनें खरीदना",
+        "crore": 2.66
+      },
+      {
+        "en": "Working capital for daily business needs",
+        "hi": "रोज़मर्रा के कारोबार के लिए कार्यशील पूंजी",
+        "crore": 35
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कंपनी खर्च",
+        "crore": null
+      }
+    ],
+    "fresh_crore": null,
+    "page": 30
+  },
+  "risks": [
+    {
+      "en": "Top 5 customers gave about 91% of sales in FY2025; losing one could hurt revenue badly.",
+      "hi": "FY2025 में टॉप 5 ग्राहकों से लगभग 91% बिक्री आई; एक भी ग्राहक छूटा तो कमाई पर बड़ा असर पड़ सकता है।",
+      "page": 38
+    },
+    {
+      "en": "About 62% of FY2025 sales came from the USA, so US tariffs or a slowdown there can hit the business.",
+      "hi": "FY2025 की लगभग 62% बिक्री अमेरिका से आई, इसलिए वहाँ टैरिफ या मंदी से कारोबार पर असर पड़ सकता है।",
+      "page": 40
+    },
+    {
+      "en": "The business needs a lot of working capital; late customer payments can squeeze cash.",
+      "hi": "कारोबार में बहुत कार्यशील पूंजी लगती है; ग्राहक देर से भुगतान करें तो नकदी की तंगी हो सकती है।",
+      "page": 39
+    },
+    {
+      "en": "About 80% of raw material comes from just 10 suppliers; any supply problem can stop production.",
+      "hi": "लगभग 80% कच्चा माल सिर्फ 10 सप्लायरों से आता है; सप्लाई रुकी तो उत्पादन रुक सकता है।",
+      "page": 38
+    },
+    {
+      "en": "The company was formed in 2022 and took over the promoter's old firm in 2023, so its own track record is short.",
+      "hi": "कंपनी 2022 में बनी और 2023 में प्रमोटर की पुरानी फर्म का कारोबार लिया, इसलिए इसका अपना रिकॉर्ड छोटा है।",
+      "page": 44
+    }
+  ],
+  "skipped": []
+}
