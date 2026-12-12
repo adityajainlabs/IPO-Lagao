@@ -1,0 +1,132 @@
+---
+// Company details from the offer document (src/lib/company.ts). Each block shows only when its part
+// passed the robot's checks; P/E, quota and anchor lock-in are our own arithmetic on our IPO data.
+import type { IpoDetail } from '../../types/api';
+import { derived, type Company } from '../../lib/company';
+import { day, num } from '../../lib/utils/format';
+import { dayHi } from '../../lib/seo/ipo.hi';
+
+interface Props { c: Company; x: IpoDetail; isHi: boolean }
+const { c, x, isHi } = Astro.props;
+const d = derived(c, x);
+const t = (en: string, hi: string) => (isHi ? hi : en);
+const say = (l: { en: string; hi: string }) => (isHi ? l.hi : l.en);
+const date = (s: string) => (isHi ? dayHi(s) : day(s, true));
+const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 1 });
+// Table cells: the heading already says ₹ crore.
+const crNum = (n: number | null) => (n == null ? '—' : `${n < 0 ? '−' : ''}${fmt.format(Math.abs(n) < 100 ? Math.abs(n) : Math.round(Math.abs(n)))}`);
+const cr = (n: number | null) => (n == null ? '—' : `${n < 0 ? '−' : ''}₹${fmt.format(Math.abs(n) < 100 ? Math.abs(n) : Math.round(Math.abs(n)))} Cr`);
+// FY2026 -> FY26 so four columns fit a phone.
+const shortP = (p: string) => p.replace(/FY20(\d\d)/, 'FY$1');
+const periodHi = (p: string) => shortP(p).replace('H1 ', 'छमाही ').replace(/^(\d+)M /, '$1 महीने ');
+const fin = [...(c.financials ?? [])].sort((a, b) => b.period.localeCompare(a.period) || a.months - b.months).slice(0, 4);
+const rows: [string, string, 'revenue' | 'profit' | 'debt' | 'net_worth'][] = [
+  ['Revenue', 'कमाई (रेवेन्यू)', 'revenue'],
+  ['Profit after tax', 'टैक्स के बाद मुनाफ़ा', 'profit'],
+  ['Total debt', 'कुल कर्ज़', 'debt'],
+  ['Net worth', 'नेट वर्थ', 'net_worth'],
+];
+const kind = { abridged: t('Abridged Prospectus', 'संक्षिप्त प्रॉस्पेक्टस'), rhp: 'RHP', drhp: 'DRHP' }[c.source!.kind];
+const pages = (ps: number[]) => [...new Set(ps)].sort((a, b) => a - b).join(', ');
+const allPages = pages([c.about?.page, ...(c.strengths ?? []).map((s) => s.page), ...fin.map((f) => f.page), c.promoters?.page, c.objects?.page, c.regulation?.page, ...(c.risks ?? []).map((r) => r.page)].filter((p): p is number => p != null));
+---
+<section class="card p-6" aria-labelledby="co-h" data-no-t>
+  <h2 id="co-h" class="text-lg font-semibold">{t(`About ${x.company_name}`, `${x.company_name} के बारे में`)}</h2>
+  {c.about && <p class="mt-3 leading-relaxed">{say(c.about)}</p>}
+  {c.strengths && (
+    <>
+      <h3 class="mt-5 font-semibold">{t('Strengths, as the company says', 'कंपनी के अनुसार ख़ूबियाँ')}</h3>
+      <ul class="mt-2 space-y-1.5 list-disc pl-5">{c.strengths.map((s) => <li>{say(s)}</li>)}</ul>
+    </>
+  )}
+  {c.promoters && (
+    <>
+      <h3 class="mt-5 font-semibold">{t('Promoters', 'प्रमोटर')}</h3>
+      <p class="mt-1">{c.promoters.names.join(', ')}</p>
+      {c.promoters.pre_pct != null && (
+        <p class="mt-1 text-mut">
+          {t('Their holding: ', 'इनका हिस्सा: ')}<strong class="num text-tx">{c.promoters.pre_pct}%</strong>{t(' before the IPO', ' IPO से पहले')}
+          {c.promoters.post_pct != null && <>{', '}<strong class="num text-tx">{c.promoters.post_pct}%</strong>{t(' after', ' बाद में')}</>}
+        </p>
+      )}
+    </>
+  )}
+</section>
+
+{fin.length > 0 && (
+  <section class="card p-6" aria-labelledby="fin-h" data-no-t>
+    <h2 id="fin-h" class="text-lg font-semibold">{t('Financials', 'कंपनी की कमाई और कर्ज़')}</h2>
+    <p class="mt-1 text-sm text-mut">{t('In ₹ crore. FY26 is the year to 31 March 2026; H1 is the first six months of a year.', '₹ करोड़ में। FY26 यानी 31 मार्च 2026 को ख़त्म साल; छमाही यानी साल के पहले छह महीने।')}</p>
+    <div class="mt-4 overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-mut">
+          <tr class="border-b border-line">
+            <th class="py-2 pr-3 font-medium"><span class="sr-only">{t('Item', 'मद')}</span></th>
+            {fin.map((f) => <th class={`py-2 pl-2 sm:pl-3 font-medium text-right align-bottom`}>{isHi ? periodHi(f.period) : shortP(f.period)}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([en, hi, k]) => (
+            <tr class="border-b border-line last:border-0">
+              <td class="py-2 pr-3">{t(en, hi)}</td>
+              {fin.map((f) => <td class={`py-2 pl-2 sm:pl-3 text-right num whitespace-nowrap ${k === 'profit' && f.profit < 0 ? 'text-neg' : ''}`}>{crNum(f[k])}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {d.fy && (
+      <p class="mt-4 pt-4 border-t border-line">
+        {d.pe != null
+          ? <>{t('P/E at the upper price: ', 'ऊपरी प्राइस पर P/E: ')}<strong class="num">{d.pe}</strong> <span class="text-mut text-sm">{t(`(₹${x.price_max} ÷ ${d.fy.period} earnings per share of ₹${d.fy.eps})`, `(₹${x.price_max} ÷ ${d.fy.period} की प्रति शेयर कमाई ₹${d.fy.eps})`)}</span></>
+          : d.fy.profit < 0 ? t(`P/E: not applicable, the company made a loss in ${d.fy.period}.`, `P/E: लागू नहीं, ${d.fy.period} में कंपनी को नुक़सान हुआ।`) : null}
+      </p>
+    )}
+  </section>
+)}
+
+{c.objects && (
+  <section class="card p-6" aria-labelledby="obj-h" data-no-t>
+    <h2 id="obj-h" class="text-lg font-semibold">{t('Where the money will go', 'पैसा कहाँ लगेगा')}</h2>
+    {c.objects.fresh_crore != null && <p class="mt-1 text-sm text-mut">{t(`From the fresh issue of ${cr(c.objects.fresh_crore)}. Money from shares sold by existing owners (OFS) goes to them, not the company.`, `${cr(c.objects.fresh_crore)} के नए शेयरों से। पुराने मालिकों के बेचे शेयरों (OFS) का पैसा उन्हें जाता है, कंपनी को नहीं।`)}</p>}
+    <ul class="mt-4 divide-y divide-line">
+      {c.objects.items.map((i) => (
+        <li class="py-2 flex justify-between gap-4"><span>{say(i)}</span><span class="num font-medium whitespace-nowrap">{i.crore == null ? t('Not fixed yet', 'अभी तय नहीं') : cr(i.crore)}</span></li>
+      ))}
+    </ul>
+  </section>
+)}
+
+{d.quota && (
+  <section class="card p-6" aria-labelledby="quota-h" data-no-t>
+    <h2 id="quota-h" class="text-lg font-semibold">{t('Who gets how much', 'किसे कितना हिस्सा')}</h2>
+    <dl class="mt-4 grid grid-cols-3 gap-4">
+      <div><dt class="text-sm text-mut">{t('Institutions (QIB)', 'संस्थाएँ (QIB)')}</dt><dd class="num font-semibold mt-0.5">{c.regulation!.rule === '6(2)' ? t('at least ', 'कम से कम ') : t('up to ', 'अधिकतम ')}{d.quota.qib}%</dd></div>
+      <div><dt class="text-sm text-mut">HNI (NII)</dt><dd class="num font-semibold mt-0.5">{c.regulation!.rule === '6(2)' ? t('up to ', 'अधिकतम ') : t('at least ', 'कम से कम ')}{d.quota.nii}%</dd></div>
+      <div><dt class="text-sm text-mut">{t('Retail', 'रिटेल')}</dt><dd class="num font-semibold mt-0.5">{c.regulation!.rule === '6(2)' ? t('up to ', 'अधिकतम ') : t('at least ', 'कम से कम ')}{d.quota.retail}%</dd></div>
+    </dl>
+    {d.retailApplicants != null && (
+      <p class="mt-4">{t('About ', 'लगभग ')}<strong class="num">{num(d.retailApplicants)}</strong>{t(' retail applicants can get one lot each. If more apply, a lottery decides.', ' रिटेल आवेदकों को एक-एक लॉट मिल सकता है। ज़्यादा लोग आवेदन करें तो लॉटरी से तय होता है।')}</p>
+    )}
+    {d.anchorCrore != null && (
+      <p class="mt-3">
+        {t('Anchor investors (big funds) can get up to ', 'एंकर निवेशक (बड़े फ़ंड) IPO खुलने से एक दिन पहले ')}<strong class="num">{cr(d.anchorCrore)}</strong>{t(' one day before the IPO opens.', ' तक के शेयर ले सकते हैं।')}
+        {d.lockIn && t(` They cannot sell half of their shares until ${date(d.lockIn.half)} and the rest until ${date(d.lockIn.rest)}; prices can move around those dates.`, ` वे आधे शेयर ${date(d.lockIn.half)} तक और बाक़ी ${date(d.lockIn.rest)} तक नहीं बेच सकते; इन तारीख़ों के आसपास भाव हिल सकता है।`)}
+      </p>
+    )}
+    <p class="mt-3 text-sm text-mut">{t(`SEBI rule ${c.regulation!.rule}, as stated in the offer document. Worked out at the upper price from the issue size; exact numbers come at allotment.`, `ऑफ़र डॉक्यूमेंट के अनुसार SEBI नियम ${c.regulation!.rule}। ऊपरी प्राइस और इश्यू साइज़ से हिसाब; सही आँकड़े अलॉटमेंट पर आते हैं।`)}</p>
+  </section>
+)}
+
+{c.risks && (
+  <section class="card p-6" aria-labelledby="risk-h" data-no-t>
+    <h2 id="risk-h" class="text-lg font-semibold">{t('Main risks', 'मुख्य जोखिम')}</h2>
+    <ul class="mt-3 space-y-1.5 list-disc pl-5">{c.risks.map((r) => <li>{say(r)}</li>)}</ul>
+  </section>
+)}
+
+<p class="text-sm text-mut px-1" data-no-t>
+  {t('Read from the company\'s ', 'कंपनी के ')}<a href={c.source!.url} class="text-acc hover:underline" rel="nofollow noopener" target="_blank">{kind}</a>{t(` (pages ${allPages}) by AI and checked automatically against the document on ${date(c.checked)}. `, ` (पेज ${allPages}) से AI ने पढ़ा और ${date(c.checked)} को डॉक्यूमेंट से अपने आप मिलाया। `)}
+  {c.source!.filing && <><a href={c.source!.filing} class="text-acc hover:underline" rel="nofollow noopener" target="_blank">{t('Full RHP on SEBI', 'पूरा RHP SEBI पर')}</a>{isHi ? '। ' : '. '}</>}
+  {t('Not investment advice.', 'यह निवेश सलाह नहीं है।')}
+</p>

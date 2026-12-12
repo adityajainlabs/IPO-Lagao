@@ -1,0 +1,100 @@
+# Company details robot: every night, reads the offer document of up to 3 new IPOs with Claude, keeps
+# only what passes the automatic checks (website/scripts/company/lib.mjs), saves it to
+# website/src/data/company/ and rebuilds the site. Anything not shown is listed in one GitHub issue.
+# Needs: secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, uses the owner's Claude plan).
+# Without it the job does nothing.
+name: Company details
+
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST, when nobody is using the Claude plan
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: 'Only this NSE symbol (optional; re-reads it even if done)'
+        required: false
+
+concurrency:
+  group: company-details
+  cancel-in-progress: false
+
+permissions:
+  contents: write # save src/data/company/*.json
+  issues: write   # report what was not shown
+  actions: write  # start the website build
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: website
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
+      SYMBOL: ${{ inputs.symbol }}
+    steps:
+      - name: No Claude token
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::Add the CLAUDE_CODE_OAUTH_TOKEN secret to read company details."
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: 24
+      - name: Install pdftotext and Claude Code
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          npm install -g @anthropic-ai/claude-code >/dev/null
+
+      - name: Find offer documents
+        if: env.HAS_TOKEN == 'true'
+        run: node scripts/company/prepare.mjs ${SYMBOL:+--symbol "$SYMBOL"}
+
+      # Claude runs inside work/<SYMBOL>/ with no shell, so it can only read and write files there.
+      - name: Read them with Claude
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          ask() { (cd "$1" && claude -p "$(node ../../scripts/company/prompt.mjs "$2" .)" --model opus \
+            --permission-mode acceptEdits --allowedTools "$3" --max-turns 40 >/dev/null) \
+            || echo "::warning::Claude $2 failed for $1"; }
+          for d in work/*/; do
+            [ -f "$d/doc.pdf" ] || ask "$d" find "WebSearch,WebFetch,Write"
+          done
+          node scripts/company/prepare.mjs --convert
+          for d in work/*/; do
+            [ -f "$d/pages.txt" ] || continue
+            ask "$d" extract "Read,Grep,Write"
+            [ -f "$d/extract.json" ] && ask "$d" check "Read,Grep,Write"
+          done
+
+      - name: Check and save
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          # Only verify.mjs may write the published files.
+          git checkout -- src/data/company 2>/dev/null || true
+          git clean -fdq src/data/company
+          node scripts/company/verify.mjs
+
+      - name: Report what was not shown
+        if: env.HAS_TOKEN == 'true' && hashFiles('website/work/report.md') != ''
+        run: |
+          n=$(gh issue list --state open --search "Company details robot in:title" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file work/report.md
+          else gh issue create --title "Company details robot: parts not shown" --body-file work/report.md; fi
+
+      - name: Publish
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          git add src/data/company
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898583+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(website): company details from offer documents"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          # A push with the workflow token does not start other workflows, so start the build by hand.
+          gh workflow run website.yml --ref main

@@ -7,6 +7,8 @@ import StickyApply from '../components/ipo/StickyApply';
 import PriceBand from '../components/ipo/PriceBand.astro';
 import Timeline from '../components/ipo/Timeline.astro';
 import ComingSoon from '../components/common/ComingSoon.astro';
+import CompanyInfo from '../components/ipo/CompanyInfo.astro';
+import { companyOf } from '../lib/company';
 import DemandChart from '../components/charts/DemandChart';
 import Calculator from '../components/charts/Calculator';
 import { band, crore, day, issueValue, num, rupees, shares, slugOf, statusLabel } from '../lib/utils/format';
@@ -37,6 +39,7 @@ const facts: [string, string][] = [
 if (x.issue_type && x.issue_type !== 'unknown') facts.push(['Issue type', x.issue_type]);
 if (x.issue_price != null) facts.push(['Final issue price', rupees(x.issue_price)]);
 // Listing-day prices from NSE, once the IPO has listed.
+const co = companyOf(x.symbol);
 const lst = listingOf(x.symbol);
 const lg = lst && gains(lst);
 const prices = Object.values(import.meta.glob<Prices>('../data/prices.json', { eager: true, import: 'default' }))[0];
@@ -163,6 +166,8 @@ const jsonLd = {
           <PriceBand lo={x.price_min} hi={x.price_max} issue={x.issue_price} face={x.face_value} />
         </section>
 
+        {co && <CompanyInfo c={co} x={x} isHi={isHi} />}
+
         {lots && (
           <section class="card p-6" aria-labelledby="lots-h" data-no-t>
             <h2 id="lots-h" class="text-lg font-semibold">{isHi ? 'कौन कितने लॉट ले सकता है' : 'Lots by investor category'}</h2>
@@ -250,8 +255,7 @@ const jsonLd = {
           heading="Not on IPOLagao yet"
           items={[
             { title: 'Grey market premium (GMP)', text: 'GMP is unofficial and not published by NSE. We will add it only from a source we can name.' },
-            { title: 'Company financials', text: 'Three years of revenue, profit and debt from the offer document. Needs the financials data in our API.' },
-            { title: 'Strengths and risks', text: 'A short summary of the offer document in English and Hindi. Needs the RHP summary in our API.' },
+            ...(co ? [] : [{ title: 'Company financials, strengths and risks', text: 'Read from the offer document and checked automatically, usually within a day of it being filed.' }]),
             { title: 'Times subscribed', text: 'Needs the shares offered to each category from NSE. Until then you see shares bid for, above.' },
           ]}
         />

@@ -1,0 +1,142 @@
+{
+  "symbol": "ATOMBERG",
+  "company_name": "Atomberg Technologies Limited",
+  "source": {
+    "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+    "kind": "abridged",
+    "filing": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html"
+  },
+  "checked": "2026-12-12",
+  "about": {
+    "en": "Atomberg makes home and kitchen appliances for Indian households under the Atomberg brand, such as ceiling and other fans, smart locks, mixer grinders and water purifiers. Through a subsidiary it also makes motors and controllers for companies that build air conditioners, refrigerators and drones. Its factories are in Pune, Maharashtra, and almost all of its sales come from India.",
+    "hi": "Atomberg अपने Atomberg ब्रांड के तहत भारतीय घरों के लिए घर और रसोई के उपकरण बनाती है, जैसे सीलिंग और दूसरे पंखे, स्मार्ट लॉक, मिक्सर ग्राइंडर और वॉटर प्यूरीफायर। अपनी एक सहायक कंपनी के ज़रिए यह एयर कंडीशनर, फ्रिज और ड्रोन बनाने वाली कंपनियों के लिए मोटर और कंट्रोलर भी बनाती है। इसकी फैक्ट्रियां पुणे, महाराष्ट्र में हैं और लगभग पूरी बिक्री भारत से आती है।",
+    "page": 3
+  },
+  "strengths": [
+    {
+      "en": "Products are built on the company's own research and technology, which it reuses across many product types",
+      "hi": "उत्पाद कंपनी की अपनी रिसर्च और तकनीक पर बने हैं, जिसे वह कई तरह के उत्पादों में इस्तेमाल करती है",
+      "page": 5
+    },
+    {
+      "en": "A premium consumer brand that can charge higher prices",
+      "hi": "एक प्रीमियम ब्रांड जो अपने उत्पादों के लिए ज़्यादा दाम ले पाता है",
+      "page": 5
+    },
+    {
+      "en": "Sells across India through shops and online, backed by a service network",
+      "hi": "पूरे भारत में दुकानों और ऑनलाइन दोनों तरह से बिक्री, साथ में सर्विस नेटवर्क",
+      "page": 5
+    },
+    {
+      "en": "Run by its founders, with an experienced management team and large institutional investors behind it",
+      "hi": "कंपनी को इसके संस्थापक चलाते हैं, साथ में अनुभवी प्रबंधन और बड़े संस्थागत निवेशक हैं",
+      "page": 5
+    }
+  ],
+  "financials": [
+    {
+      "period": "FY2024",
+      "months": 12,
+      "page": 8,
+      "revenue": 796.98,
+      "profit": -199.08,
+      "debt": 159.6,
+      "net_worth": 201.44,
+      "eps": -5.07
+    },
+    {
+      "period": "FY2025",
+      "months": 12,
+      "page": 8,
+      "revenue": 959.51,
+      "profit": -117.4,
+      "debt": 176.31,
+      "net_worth": 107.91,
+      "eps": -2.62
+    },
+    {
+      "period": "FY2026",
+      "months": 12,
+      "page": 8,
+      "revenue": 1293.77,
+      "profit": -148.88,
+      "debt": 257.53,
+      "net_worth": 222.04,
+      "eps": -3.09
+    },
+    {
+      "period": "H1 FY2027",
+      "months": 6,
+      "page": 8,
+      "revenue": 963.61,
+      "profit": 15.9,
+      "debt": 358.06,
+      "net_worth": 271.48,
+      "eps": 0.49
+    }
+  ],
+  "objects": {
+    "items": [
+      {
+        "en": "Repaying some of the company's loans",
+        "hi": "कंपनी के कुछ कर्ज़ चुकाना",
+        "crore": 90
+      },
+      {
+        "en": "Brand awareness and marketing",
+        "hi": "ब्रांड की पहचान बढ़ाना और मार्केटिंग",
+        "crore": 130
+      },
+      {
+        "en": "Research and development",
+        "hi": "रिसर्च और डेवलपमेंट",
+        "crore": 100
+      },
+      {
+        "en": "General corporate purposes",
+        "hi": "सामान्य कॉर्पोरेट ज़रूरतें",
+        "crore": null
+      }
+    ],
+    "fresh_crore": 425,
+    "page": 7
+  },
+  "regulation": {
+    "rule": "6(2)",
+    "page": 1
+  },
+  "risks": [
+    {
+      "en": "The company has never made a yearly profit; the profit in the latest six months came only from a one-time income",
+      "hi": "कंपनी ने कभी पूरे साल का मुनाफ़ा नहीं कमाया; पिछले 6 महीनों का मुनाफ़ा सिर्फ़ एक बार की आमदनी से आया",
+      "page": 11
+    },
+    {
+      "en": "Most of the sales come from fans and other home appliances, so a fall in demand for them would hurt the business",
+      "hi": "ज़्यादातर बिक्री पंखों और दूसरे घरेलू उपकरणों से आती है, इसलिए इनकी मांग घटी तो कारोबार को नुकसान होगा",
+      "page": 11
+    },
+    {
+      "en": "The company broke some loan conditions in the past; the lenders waived them, but a repeat could cause trouble",
+      "hi": "कंपनी ने पहले कर्ज़ की कुछ शर्तें तोड़ी थीं; कर्ज़दाताओं ने छूट दे दी, पर दोबारा ऐसा हुआ तो मुश्किल हो सकती है",
+      "page": 11
+    },
+    {
+      "en": "More than half of the fresh issue money will go to marketing and research, which create no physical asset and may give no return",
+      "hi": "फ्रेश इश्यू का आधे से ज़्यादा पैसा मार्केटिंग और रिसर्च पर लगेगा, जिससे कोई ठोस संपत्ति नहीं बनती और रिटर्न मिलना पक्का नहीं है",
+      "page": 11
+    },
+    {
+      "en": "The promoters have pledged part of their shares for their own loans; if lenders take those shares, the share price could fall",
+      "hi": "प्रमोटरों ने अपने कर्ज़ के लिए अपने कुछ शेयर गिरवी रखे हैं; कर्ज़दाता ये शेयर ले लें तो शेयर का भाव गिर सकता है",
+      "page": 12
+    }
+  ],
+  "skipped": [
+    {
+      "part": "promoters",
+      "why": "second reader disagreed: pre_pct 27.55 is Promoters only (Total A, page 7); adding Promoter Group Total B 0.01% gives 27.56"
+    }
+  ]
+}
