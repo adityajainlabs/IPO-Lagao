@@ -200,6 +200,18 @@ Ek application, uski `bids` (NSE bid reference, remark) aur `events` (aakhri 100
 Is application ko NSE se dobara poochho (`transactions/fetch`; ek application par ek minute me ek baar, section 9):
 DP check, UPI flags aur status taaza. Jawab = taaza detail. Apply band ho to 503 `apply_disabled`.
 
+### `POST /api/v1/admin/applications/{id}/allotment`
+
+Ek submitted application ka allotment nateeja abhi NSE se (`allotment/fetch`, API ke hi NSE session se;
+alag login nahi). Dashboard me "Check allotment" button. Jawab = taaza detail: `allotted_quantity`
+(`null` = NSE ke paas abhi nateeja nahi, `0` = allot nahi hua), `allotment_price`, `allotment_checked_at`;
+`events` me `nse.allotment.fetch` (`found`, `allotted_quantity`, `price`, `nse_rows`; PAN kabhi nahi).
+
+- Submitted nahi: 409 `no_allotment`. Nateeja pehle se saved ho: 200, NSE ko dobara nahi.
+- Ek application par ek minute me ek baar (429 `allotment_cooldown`, `details.retry_after_seconds`); NSE
+  se asli fetch 5 min me ek hi baar (user wale endpoint ka niyam), beech me saved haal lautta hai.
+- Audit row `application.allotment` (NSE call se pehle). NSE na mile: 503. Apply band: 503 `apply_disabled`.
+
 ### `POST /api/v1/admin/applications/{id}/cancel`
 
 User ki taraf se cancel. Niyam wahi jo user ke cancel ke (`docs/apply.md`): `queued` turant (NSE nahi);

@@ -1,4 +1,4 @@
-import { Ban, Check, ChevronDown, ChevronsUpDown, CircleAlert, Clock, Download, Inbox, RefreshCw, X } from 'lucide-react'
+import { Ban, Check, ChevronDown, ChevronsUpDown, CircleAlert, Clock, Download, Inbox, PackageCheck, RefreshCw, X } from 'lucide-react'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api, type App, type AppDetail, type AppList, type Ipo } from './api'
 import {
@@ -293,7 +293,7 @@ function Detail({ id, logo, onChanged }: { id: string; logo: (ipoId: string) => 
   }, [wait])
 
   /** refresh = NSE se dobara poochho; cancel = user ki taraf se cancel. */
-  async function act(name: 'refresh' | 'cancel') {
+  async function act(name: 'refresh' | 'cancel' | 'allotment') {
     if (name === 'cancel' && !(await confirmSheet({
       title: `Cancel application ${a?.application_number}?`,
       body: 'If it is already at NSE, the bids are withdrawn there. This cannot be undone.',
@@ -302,9 +302,13 @@ function Detail({ id, logo, onChanged }: { id: string; logo: (ipoId: string) => 
     setBusy(name)
     setFailed('')
     try {
-      await api<AppDetail>(`/admin/applications/${id}/${name}`, { method: 'POST' })
+      const r = await api<AppDetail>(`/admin/applications/${id}/${name}`, { method: 'POST' })
       if (name === 'refresh') setWait(60)
-      toast(name === 'refresh' ? 'Status refreshed from NSE' : 'Cancel request sent')
+      if (name === 'allotment') {
+        // NSE ke paas nateeja na ho to allotted_quantity null hi rehti hai.
+        toast(r.allotted_quantity == null ? 'NSE has no allotment result for this application yet'
+          : r.allotted_quantity > 0 ? `Allotted: ${num(r.allotted_quantity)} shares at ${rupees(r.allotment_price)}` : 'Not allotted')
+      } else toast(name === 'refresh' ? 'Status refreshed from NSE' : 'Cancel request sent')
     } catch (e) {
       setFailed((e as Error).message)
     } finally {
@@ -345,19 +349,23 @@ function Detail({ id, logo, onChanged }: { id: string; logo: (ipoId: string) => 
       ['DP verification', a.dp_ver_status ? `${DP[a.dp_ver_status]}${a.dp_ver_reason ? ` · ${a.dp_ver_reason}` : ''}` : '—'],
       ['UPI mandate', a.upi_payment_status != null ? `${a.upi_payment_status}${a.upi_pay_reason ? ` · ${a.upi_pay_reason}` : ''}` : '—'],
       ['UPI amount blocked', rupees(a.upi_amt_blocked)],
-      ['Allotment', a.allotted_quantity != null ? `${num(a.allotted_quantity)} shares at ${rupees(a.allotment_price)}` : '—'],
+      ['Allotment', a.allotted_quantity == null ? (a.allotment_checked_at ? 'No result at NSE yet' : '—')
+        : a.allotted_quantity > 0 ? `${num(a.allotted_quantity)} shares at ${rupees(a.allotment_price)}` : 'Not allotted'],
     ]],
     ['Dates', [
       ['Applied', when(a.created_at)],
       ['Queued for', a.queued_for ?? '—'],
       ['Sent to NSE', when(a.sent_at)],
       ['Last NSE check', when(a.nse_checked_at)],
+      ['Allotment checked', when(a.allotment_checked_at)],
       ['Cancel requested', when(a.cancel_requested_at)],
       ['Updated', when(a.updated_at)],
     ]],
   ]
   const canRefresh = !a.dry_run && (a.status === 'pending' || a.status === 'submitted')
   const canCancel = a.status === 'queued' || a.status === 'submitted'
+  // Nateeja mil chuka ho to dobara poochhne ki zaroorat nahi.
+  const canAllot = !a.dry_run && a.status === 'submitted' && a.allotted_quantity == null
 
   return (
     <>
@@ -375,7 +383,7 @@ function Detail({ id, logo, onChanged }: { id: string; logo: (ipoId: string) => 
         <Pill value={a.status} /> {a.dry_run && <Pill value="dry" label="dry run" />}
       </div>
 
-      {(canRefresh || canCancel) && (
+      {(canRefresh || canCancel || canAllot) && (
         <div className="insp-actions">
           {canRefresh && (
             <span title={wait > 0 ? `Refreshed just now. Available again in ${wait}s (once a minute per application).` : 'Ask NSE for the latest status of this application.'}>
@@ -384,6 +392,12 @@ function Detail({ id, logo, onChanged }: { id: string; logo: (ipoId: string) => 
                 {busy === 'refresh' ? 'Checking…' : wait > 0 ? `Refresh from NSE (${wait}s)` : 'Refresh from NSE'}
               </button>
             </span>
+          )}
+          {canAllot && (
+            <button onClick={() => act('allotment')} disabled={!!busy} title="Ask NSE whether this application got an allotment.">
+              <PackageCheck size={15} />
+              {busy === 'allotment' ? 'Checking…' : 'Check allotment'}
+            </button>
           )}
           {canCancel && (
             <button className="danger" onClick={() => act('cancel')} disabled={!!busy}>{busy === 'cancel' ? 'Cancelling…' : 'Cancel application'}</button>

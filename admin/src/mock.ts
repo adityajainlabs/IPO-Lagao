@@ -97,11 +97,12 @@ function handle(path: string, q: URLSearchParams, method: string): unknown {
   const im = path.match(/^\/admin\/ipos\/([^/]+)\/(logo|website|settings|series)$/)
   if (im && method === 'PUT') return ipos.find((i) => i.id === im[1])
   if (/^\/admin\/jobs\/[a-z]+\/run$/.test(path) && method === 'POST') return { run_id: '30000000-0000-4000-8000-000000000001', job: path.split('/')[3] }
-  const m = path.match(/^\/admin\/applications\/([^/]+)(\/(refresh|cancel))?$/)
+  const m = path.match(/^\/admin\/applications\/([^/]+)(\/(refresh|cancel|allotment))?$/)
   const a = m && apps.find((x) => x.id === m[1])
   if (a) {
     if (m[3] === 'cancel' && method === 'POST') Object.assign(a, { status: 'cancelled', cancel_requested_at: new Date().toISOString() })
     if (m[3] === 'refresh' && method === 'POST') a.nse_checked_at = new Date().toISOString()
+    if (m[3] === 'allotment' && method === 'POST' && a.allotted_quantity == null) Object.assign(a, { allotted_quantity: 98, allotment_price: 152, allotment_checked_at: new Date().toISOString() })
     return detail(a)
   }
   return undefined

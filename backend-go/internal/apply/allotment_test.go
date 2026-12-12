@@ -100,3 +100,33 @@ func TestHTTPAllotment(t *testing.T) {
 		t.Fatal(resp.Code, resp.Body.String())
 	}
 }
+
+// Admin: kisi ki bhi application, wahi niyam; event me sirf hamari row ke aankde.
+func TestAllotmentForAdmin(t *testing.T) {
+	nse := &fakeNSE{addFn: success}
+	s, st, app := submitted(t, nse)
+	ctx := context.Background()
+	nse.allotFn = func() ([]eipo.Allotment, error) {
+		return []eipo.Allotment{
+			{ApplicationNumber: "OTHER0000000001", AllotedQuantity: eipo.NewNumber(500), Price: eipo.NewNumber(152)},
+			{ApplicationNumber: eipo.Text(app.Number), AllotedQuantity: eipo.NewNumber(98), Price: eipo.NewNumber(152)},
+		}, nil
+	}
+	if err := s.AllotmentFor(ctx, alice.ID, app.ID); err != nil || nse.allots.Load() != 1 {
+		t.Fatal(err, nse.allots.Load())
+	}
+	if got := st.apps[app.ID]; got.AllottedQuantity == nil || *got.AllottedQuantity != 98 || *got.AllotmentPaise != 15200 {
+		t.Fatalf("%+v", got)
+	}
+	ev := strings.Join(st.events, "\n")
+	if !strings.Contains(ev, `nse.allotment.fetch {"allotted_quantity":98,"found":true,"nse_rows":2,"price":152}`) || strings.Contains(ev, "OTHER") {
+		t.Fatal(ev)
+	}
+	// Nateeja mil gaya: dobara NSE nahi. Doosre user ki id se nahi milti.
+	if err := s.AllotmentFor(ctx, alice.ID, app.ID); err != nil || nse.allots.Load() != 1 {
+		t.Fatal("refetched")
+	}
+	if err := s.AllotmentFor(ctx, bob.ID, app.ID); apiCode(err) != "not_found" {
+		t.Fatal(err)
+	}
+}

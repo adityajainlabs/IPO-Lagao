@@ -47,10 +47,21 @@ func allotmentView(a *Application) AllotmentView {
 // Allotment: apni submitted application ka nateeja. NSE allotment/fetch (5 min me ek baar), save.
 // Mil chuka nateeja dobara nahi poocha jaata.
 func (s *Service) Allotment(ctx context.Context, u auth.User, id string) (*AllotmentView, error) {
+	return s.allotment(ctx, u.ID, id)
+}
+
+// AllotmentFor: admin, kisi ki bhi application ka nateeja abhi NSE se (API ke hi session se).
+// Niyam wahi jo Allotment ke: mila hua nateeja dobara nahi, 5 min me ek fetch.
+func (s *Service) AllotmentFor(ctx context.Context, userID, id string) error {
+	_, err := s.allotment(ctx, userID, id)
+	return err
+}
+
+func (s *Service) allotment(ctx context.Context, userID, id string) (*AllotmentView, error) {
 	if s == nil {
 		return nil, errDisabled()
 	}
-	app, err := s.Store.Get(ctx, u.ID, strings.ToLower(id))
+	app, err := s.Store.Get(ctx, userID, strings.ToLower(id))
 	if errors.Is(err, ErrNotFound) {
 		return nil, apierr.NotFound("Application not found.")
 	}
@@ -88,7 +99,12 @@ func (s *Service) Allotment(ctx context.Context, u auth.User, id string) (*Allot
 				break
 			}
 		}
-		s.event(bg, app.ID, "nse.allotment.fetch", 200, map[string]any{"found": qty != nil, "allotted_quantity": qty})
+		// Sirf hamari row ke aankde (PAN padha hi nahi jaata); nse_rows = NSE ne kitni rows di.
+		d := map[string]any{"found": qty != nil, "allotted_quantity": qty, "nse_rows": len(rows)}
+		if price != nil {
+			d["price"] = paiseRupees(*price)
+		}
+		s.event(bg, app.ID, "nse.allotment.fetch", 200, d)
 	}
 	if err := s.Store.SaveAllotment(context.WithoutCancel(ctx), app.ID, qty, price, now); err != nil {
 		return nil, s.dbErr(ctx, "save allotment", err)

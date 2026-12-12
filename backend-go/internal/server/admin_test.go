@@ -25,6 +25,9 @@ type fakeAdminStore struct {
 	lastBy     string
 	series     *admin.Series
 	logo, site *string
+	// appStatus / appAllotted: GetApplication ki row ("" = submitted, nil = nateeja nahi).
+	appStatus   string
+	appAllotted *int64
 }
 
 func (f *fakeAdminStore) SetSeries(_ context.Context, id string, sr *admin.Series, _ string) (*admin.Series, bool, error) {
@@ -335,7 +338,12 @@ func (f *fakeAdminStore) GetApplication(_ context.Context, id string) (*admin.Ap
 		return nil, admin.ErrNotFound
 	}
 	ref := "1234567890123456"
-	return &admin.AppDetail{App: admin.App{ID: id, UserID: adminUser, IPOID: adminIPO, ApplicationNumber: "JBL121690001", Status: "submitted"},
+	status := "submitted"
+	if f.appStatus != "" {
+		status = f.appStatus
+	}
+	return &admin.AppDetail{App: admin.App{ID: id, UserID: adminUser, IPOID: adminIPO, ApplicationNumber: "JBL121690001", Status: status,
+		AllottedQuantity: f.appAllotted},
 		Bids:   []admin.AppBid{{BidNo: 1, Quantity: 98, AtCutOff: true, BidReferenceNumber: &ref}},
 		Events: []admin.AppEvent{{ID: 1, Kind: "apply.sent", Payload: map[string]any{"symbol": "X"}}}}, nil
 }
@@ -389,12 +397,17 @@ const adminUser = "55555555-5555-4555-8555-555555555555"
 
 // fakeActions: apply.Service ki jagah.
 type fakeActions struct {
-	refreshed, cancelled []string
-	cancelErr            error
+	refreshed, cancelled, allotted []string
+	cancelErr                      error
 }
 
 func (f *fakeActions) RefreshFor(_ context.Context, userID, id string) error {
 	f.refreshed = append(f.refreshed, userID+"/"+id)
+	return nil
+}
+
+func (f *fakeActions) AllotmentFor(_ context.Context, userID, id string) error {
+	f.allotted = append(f.allotted, userID+"/"+id)
 	return nil
 }
 
@@ -451,6 +464,49 @@ func TestAdminUsersAndActions(t *testing.T) {
 	}
 	other, _ := adminApp(t, "dev@example.com", "boss@gmail.com")
 	if rec := other.send(t, "POST", "/api/v1/admin/applications/"+adminAppID+"/cancel", ""); rec.Code != 403 {
+		t.Fatalf("non-admin: %d", rec.Code)
+	}
+}
+
+// Admin "Check allotment": NSE se ek application ka nateeja (apply.Service.AllotmentFor).
+func TestAdminCheckAllotment(t *testing.T) {
+	a, st := adminApp(t, "dev@example.com", "dev@example.com")
+	path := "/api/v1/admin/applications/" + adminAppID + "/allotment"
+	if rec := a.send(t, "POST", path, ""); rec.Code != 503 || len(st.audit) != 0 {
+		t.Fatalf("no apply: %d audit %d", rec.Code, len(st.audit))
+	}
+	act := &fakeActions{}
+	a.Admin.Actions = act
+	// Submitted nahi: 409, NSE/audit/cooldown kuch nahi.
+	st.appStatus = "failed"
+	if rec := a.send(t, "POST", path, ""); rec.Code != 409 || !strings.Contains(rec.Body.String(), `"no_allotment"`) ||
+		len(act.allotted) != 0 || len(st.audit) != 0 {
+		t.Fatalf("not submitted: %d %s", rec.Code, rec.Body)
+	}
+	st.appStatus = ""
+	rec := a.send(t, "POST", path, "")
+	if rec.Code != 200 || len(act.allotted) != 1 || act.allotted[0] != adminUser+"/"+adminAppID ||
+		len(st.audit) != 1 || st.audit[0].Action != "application.allotment" || *st.audit[0].NewValue != "JBL121690001" {
+		t.Fatalf("allotment: %d %s %v", rec.Code, rec.Body, act.allotted)
+	}
+	// Ek minute ke andar dobara: 429, NSE ko nahi. Refresh ka cooldown alag hai.
+	if rec := a.send(t, "POST", path, ""); rec.Code != 429 || !strings.Contains(rec.Body.String(), `"allotment_cooldown"`) ||
+		len(act.allotted) != 1 || len(st.audit) != 1 {
+		t.Fatalf("cooldown: %d %s", rec.Code, rec.Body)
+	}
+	if rec := a.send(t, "POST", "/api/v1/admin/applications/"+adminAppID+"/refresh", ""); rec.Code != 200 {
+		t.Fatalf("refresh shares the allotment cooldown: %d", rec.Code)
+	}
+	// Nateeja saved hai: 200 detail, NSE ko dobara nahi (cooldown ke baad bhi).
+	a.Admin.Now = func() time.Time { return time.Now().Add(61 * time.Second) }
+	q := int64(98)
+	st.appAllotted = &q
+	if rec := a.send(t, "POST", path, ""); rec.Code != 200 || !strings.Contains(rec.Body.String(), `"allotted_quantity":98`) ||
+		len(act.allotted) != 1 {
+		t.Fatalf("saved result: %d %s", rec.Code, rec.Body)
+	}
+	other, _ := adminApp(t, "dev@example.com", "boss@gmail.com")
+	if rec := other.send(t, "POST", path, ""); rec.Code != 403 {
 		t.Fatalf("non-admin: %d", rec.Code)
 	}
 }

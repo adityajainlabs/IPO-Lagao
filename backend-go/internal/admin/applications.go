@@ -104,6 +104,7 @@ type AppStore interface {
 type AppActions interface {
 	RefreshFor(ctx context.Context, userID, id string) error
 	CancelFor(ctx context.Context, userID, id string) (pending bool, err error)
+	AllotmentFor(ctx context.Context, userID, id string) error
 }
 
 // User: ek login kiya hua user. Applications = asli (dry run nahi).
@@ -394,6 +395,26 @@ func registerApplications(g huma.API, service func() (*Service, error)) {
 				return s.dbErr(ctx, "audit refresh", err)
 			}
 			return s.Actions.RefreshFor(ctx, d.UserID, d.ID)
+		})
+	action("allotment", "Ask NSE for the allotment result of one submitted application (at most once a minute per application)",
+		func(ctx context.Context, s *Service, st AppStore, d *AppDetail) error {
+			// Jaanch pehle: jahan NSE call ho hi nahi sakti wahan cooldown/audit kharch na ho.
+			if d.Status != "submitted" {
+				return apierr.New(http.StatusConflict, "no_allotment", "Only a submitted application has an allotment.", nil)
+			}
+			if d.AllottedQuantity != nil {
+				return nil // nateeja pehle se saved hai; NSE ko dobara nahi
+			}
+			if wait := s.refreshWait("allotment:" + d.ID); wait > 0 {
+				return apierr.New(http.StatusTooManyRequests, "allotment_cooldown",
+					"The allotment of this application was checked a moment ago. Try again in "+humanWait(wait)+".",
+					map[string]any{"retry_after_seconds": waitSeconds(wait)})
+			}
+			u, _ := auth.FromContext(ctx)
+			if err := st.LogAction(ctx, u.Email, "application.allotment", d.IPOID, d.ApplicationNumber); err != nil {
+				return s.dbErr(ctx, "audit allotment", err)
+			}
+			return s.Actions.AllotmentFor(ctx, d.UserID, d.ID)
 		})
 	action("cancel", "Cancel an application on the user's behalf (queued: at once; at NSE: needs CANCEL_ENABLED)",
 		func(ctx context.Context, s *Service, st AppStore, d *AppDetail) error {
