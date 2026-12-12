@@ -1,4 +1,4 @@
-# Company details robot: every night, reads the offer document of up to 3 new IPOs with Claude, keeps
+# Company details robot: every night, reads the offer document of every new IPO with Claude, keeps
 # only what passes the automatic checks (website/scripts/company/lib.mjs), saves it to
 # website/src/data/company/ and rebuilds the site. Anything not shown is listed in one GitHub issue.
 # Needs: secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, uses the owner's Claude plan).
@@ -26,7 +26,7 @@ permissions:
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: website

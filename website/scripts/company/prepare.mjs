@@ -1,9 +1,9 @@
-// Company-details robot, step 1: pick up to 3 IPOs without company details, find each one's offer
+// Company-details robot, step 1: pick every IPO without company details, find each one's offer
 // document (SEBI's public list of RHPs first; the Abridged Prospectus there is short and has every
 // part we show), and turn it into text pages for Claude in work/<SYMBOL>/.
 // IPOs not found on SEBI (most SME IPOs) get work/<SYMBOL>/meta.json without doc.pdf: the workflow
 // then asks Claude to find the document (prompts/find.md) and runs `prepare.mjs --convert`.
-// Run: node scripts/company/prepare.mjs [--symbol X] [--max 3]   |   node scripts/company/prepare.mjs --convert
+// Run: node scripts/company/prepare.mjs [--symbol X] [--max N]   |   node scripts/company/prepare.mjs --convert
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -82,7 +82,7 @@ const want = arg('--symbol');
 const todo = (await res.json()).data.items
   .filter((x) => (want ? x.symbol === want : !existsSync(join(OUT, `${x.symbol}.json`))))
   .sort((a, b) => rank[a.status] - rank[b.status] || String(b.open_date).localeCompare(String(a.open_date)))
-  .slice(0, Number(arg('--max') ?? 3));
+  .slice(0, Number(arg('--max') ?? Infinity));
 if (!todo.length) { console.log('[company] nothing to do'); process.exit(0); }
 
 let sebi = [];
